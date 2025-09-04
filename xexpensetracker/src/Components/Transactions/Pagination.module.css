@@ -5,7 +5,10 @@
   margin: 10px;
   gap: 10px;
 }
+
+
 .navbtn{
+  border: none;
   width: 37px;
   height: 37px;
   border-radius: 15px;
