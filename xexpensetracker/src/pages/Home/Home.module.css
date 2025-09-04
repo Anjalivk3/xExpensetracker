@@ -26,3 +26,19 @@
   gap: 20px;  
   
 }
+
+@media(max-width:767px){
+  .top_section{  
+  display: grid;
+  grid-template-columns: 98%; 
+  }
+
+  .bottom_section{  
+  grid-template-columns: 98%;
+  }
+
+    .container{
+      text-align: center;
+    }
+
+}

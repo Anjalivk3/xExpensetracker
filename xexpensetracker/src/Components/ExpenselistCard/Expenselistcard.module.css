@@ -1,7 +1,7 @@
-.expenselist_section{
-  justify-content: space-between;
-  align-items: center;
+.expenselist_section{  
   display: flex;     
+  justify-content: space-between;
+  align-items: center;  
   padding: 10px;
   margin-top: 10px;   
 }
@@ -76,3 +76,10 @@ button{
   
   }
 
+
+  @media(max-width:767px){
+    .expenselist_section{  
+      flex-direction: column;
+      gap: 20px;
+      }    
+  }
