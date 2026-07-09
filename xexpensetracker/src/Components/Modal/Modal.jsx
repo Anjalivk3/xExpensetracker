@@ -8,16 +8,15 @@ export default function Modalsection({isOpen, setIsOpen, children}){
   content:{
       top:'50%',
       left:'50%',
+      transform: 'translateX(-50%) translateY(-50%)',
       background: 'rgba(239, 239, 239, 0.85)',
       border: '0',
       borderRadius: '15px',
       padding:'2rem',
       height: 'fit-content',
-      maxHeight: '90vh',
-      transform: 'translateX(-50%) translateY(-50%)',
+      maxHeight: '90vh',      
       width: '70%',
-      maxWidth: '600px'
-      
+      maxWidth: '600px'      
   },
 };
 
@@ -30,6 +29,5 @@ export default function Modalsection({isOpen, setIsOpen, children}){
   >
     {children}
   </Modal>)
-
 }
 

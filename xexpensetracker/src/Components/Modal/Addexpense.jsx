@@ -16,22 +16,21 @@ export default function Addexpense({setIsOpenModal, setBalance, balance, setExpe
 
   const handleChange = (e)=>{
       setFormData(prev => ({...prev, [e.target.name]:e.target.value}))
-
-      console.log(formData);
+      //console.log(formData);
   }
 
   const handleAddExpense = (e) =>{
     e.preventDefault();
     if(balance<Number(formData.price)){
-      enqueueSnackbar("Price should be less than the wallet balance", {variant: "warning"});
-      setIsOpenModal(false);
+      enqueueSnackbar("Price should be less than the wallet balance", {variant: "warning"});      
       return;
     }
 
      setBalance(prev => prev - Number(formData.price));
 
-     const lastId = expenseList.length > 0 ? expenseList[0].id : 0
-     setExpenseList(prev => [{ ...formData, id: lastId + 1 }, ...prev])
+     const newId = expenseList.length === 0?1:Math.max(...expenseList.map(item=>item.id))+1;
+     
+     setExpenseList(prev => [...prev, { ...formData, id: newId}]);
 
     setFormData({
       title: '',
@@ -42,7 +41,7 @@ export default function Addexpense({setIsOpenModal, setBalance, balance, setExpe
    
     console.log("formdata" + formData);
      setIsOpenModal(false);
-  }
+    }
 
 
 
@@ -87,6 +86,11 @@ export default function Addexpense({setIsOpenModal, setBalance, balance, setExpe
 
   return (
     <div className={styles.modal_wrapper}>
+    {expenseList.length > 0 &&
+  expenseList.map(expense => (
+    <p key={expense.id}>{expense.id} and {expense.title}</p>
+  ))
+}
       <h2>{editExpenseId? 'Edit Expense': 'Add Expenses'}</h2>
       <form onSubmit={editExpenseId ? handleEditExpense : handleAddExpense} className={styles.myform}>
 

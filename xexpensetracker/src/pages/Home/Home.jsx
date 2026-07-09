@@ -92,14 +92,10 @@ export default function Home(){
         money={balance} 
         buttonText="+ Add Income"
         buttonColorType="greenish"
-        handleClick={
-         ()=> {
+        handleClick={ ()=> {
          setIsOpenBalance(true);
          //console.log("hello"+isOpenBalance);
-        }
-        }
-        />
-
+        } }/>
         <Card 
         title="Expenses"
         money={expense} 
@@ -108,8 +104,7 @@ export default function Home(){
         textColor={false}
         handleClick={()=> {
          setIsOpenExpense(true);
-        }}
-        />
+        }}  />
         
         <Piecharts 
       data={[{name: "Food", value: expenseCategory.food }, {name: "Entertainment", value: expenseCategory.entertainment }, {name: "Travel", value: expenseCategory.travel},]}
@@ -130,7 +125,8 @@ export default function Home(){
       </div>
 
         <Modal isOpen={isOpenBalance} setIsOpen={setIsOpenBalance}>
-          <Addbalance setIsOpenModal={setIsOpenBalance} setBalance={setBalance}  />
+          <Addbalance setIsOpenModal={setIsOpenBalance} setBalance={setBalance}
+          />          
         </Modal>
 
         <Modal isOpen={isOpenExpense} setIsOpen={setIsOpenExpense}>

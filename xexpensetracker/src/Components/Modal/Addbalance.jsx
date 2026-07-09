@@ -9,17 +9,16 @@ export default function Addbalance({setIsOpenModal, setBalance}){
   const {enqueueSnackbar} = useSnackbar();
 
   const handleSubmit = (e) =>{
-    e.preventDefault();
 
-    if(Number(income<0)){
-      enqueueSnackbar("Income should be greater than 0", {variant: "warning"});
-      setIsOpenModal(false);
+    e.preventDefault();
+    const income1 = Number(income);
+    if(income1<=0){
+      enqueueSnackbar("Income should be greater than 0", {variant: "warning"});      
       return
     }
 
-      setBalance(prev => prev + Number(income));
+      setBalance(prev => prev + income1);
       setIsOpenModal(false);
-
   }
 
   return (
