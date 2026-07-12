@@ -47,14 +47,14 @@ export default function Home(){
       let foodvar = 0, entertainmentvar = 0, travelvar = 0, foodCount = 0, entertainmentCount = 0, travelCount = 0;
 
       expenseList.forEach((expense1) => {
-        if(expense1.category == "food"){
+        if(expense1.category === "food"){
           foodvar += Number(expense1.price);
           foodCount++;
         }
-        else if(expense1.category == "entertainment"){
+        else if(expense1.category === "entertainment"){
           entertainmentvar += Number(expense1.price);
           entertainmentCount++;
-        }else if(expense1.category == "travel"){
+        }else if(expense1.category === "travel"){
           travelvar += Number(expense1.price);
           travelCount++;
         }
@@ -74,13 +74,13 @@ export default function Home(){
       console.log("expense list home" + expenseList.map((item)=> item.category));
       console.log("food count " + foodCount + " entrtnment count " + entertainmentCount + " travelCount " + travelCount);
 
-    }, [expenseList]);
+    }, [expenseList, isMounted]);
 
     useEffect(() => {
       if(isMounted){
         localStorage.setItem("balance", balance);
       }      
-    }, [balance]);
+    }, [balance, isMounted]);
 
     return (<>
       <div className={styles.container}>

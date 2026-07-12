@@ -8,24 +8,26 @@ import Pagination from "./Pagination";
 export default function Transactions({expenseListprop, setExpenseListprop, balanceprop, setBalanceprop}){
 
   const [editTransactionId, setEditTransactionId] = useState(0);
-  const [isOpenEditTransactionModal, setIsOpenEditTransactionModal] = useState(0);
-  const [currentTransactions, setCurrentTransactions] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(0);
+  const [isOpenEditTransactionModal, setIsOpenEditTransactionModal] = useState(0);  
+  const [currentPage, setCurrentPage] = useState(1);  
   const maxRecords = 3;
+  const startindx = (currentPage-1)*maxRecords;
+  const currentTransactions = [...expenseListprop].slice(startindx, startindx+maxRecords);
+  const totalPages = Math.ceil(expenseListprop.length/maxRecords);
 
-  useEffect(() => {
-      const startindx = (currentPage-1)*maxRecords;
-      const endindx = Math.min(currentPage*maxRecords, expenseListprop.length);
-      setCurrentTransactions([...expenseListprop].slice(startindx, endindx))
-      setTotalPages(Math.ceil(expenseListprop.length/maxRecords))
-  }, [currentPage, expenseListprop])
+  // useEffect(() => {
+     
+  //     // const endindx = Math.min(currentPage*maxRecords, expenseListprop.length);
+  //     const startindx = (currentPage-1)*maxRecords;
+  // const currentTransactions = [...expenseListprop].slice(startindx, startindx+maxRecords);
+  //     const totalPages = Math.ceil(expenseListprop.length/maxRecords);
+  // }, [currentPage, expenseListprop])
 
   useEffect(() => {
     if(currentPage>totalPages && currentPage>1){
       setCurrentPage(prev => prev-1)
     }
-  }, [totalPages])
+  }, [currentPage, totalPages]);
 
   const handleEdittransaction = (idToedit) => {
     setEditTransactionId(idToedit)    ;
@@ -35,7 +37,7 @@ export default function Transactions({expenseListprop, setExpenseListprop, balan
   const handleDeletetransaction = (idTodel) => {
       const transactionTodel = expenseListprop.find(t => t.id === idTodel)
       setBalanceprop(prev => prev+Number(transactionTodel.price));
-      setExpenseListprop(prev => (prev.filter(expenses => expenses.id != idTodel)
+      setExpenseListprop(prev => (prev.filter(expenses => expenses.id !== idTodel)
     ))
   }
   
@@ -51,7 +53,7 @@ export default function Transactions({expenseListprop, setExpenseListprop, balan
         />
       ))
     }     
-      {totalPages>1 && <Pagination totalPage={totalPages} currentPage={currentPage} changeCurrentPage={setCurrentPage} />}
+      {totalPages>1 && <Pagination totalPage={totalPages} currentPage={currentPage} setCurrentPage={setCurrentPage} />}
 
     </div>
     : (<p className={styles.txtclr}>No Transactions!</p>)

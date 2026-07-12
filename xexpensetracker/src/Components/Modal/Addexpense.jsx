@@ -37,13 +37,10 @@ export default function Addexpense({setIsOpenModal, setBalance, balance, setExpe
       category:'',
       price:'',
       date:'',
-    })
-   
+    })   
     console.log("formdata" + formData);
      setIsOpenModal(false);
     }
-
-
 
   const handleCancel = () =>{
       setIsOpenModal(false);
@@ -51,38 +48,34 @@ export default function Addexpense({setIsOpenModal, setBalance, balance, setExpe
 
   const handleEditExpense = (e) =>{
     e.preventDefault();
-    const editedData = expenseList.map((expense1)=>{
-       if(expense1.id === editExpenseId){
-        const priceDifference = expense1.price - Number(formData.price);
+    const oldData = expenseList.find(
+      expense1=>expense1.id === editExpenseId);
+      if(!oldData) return;
+        const priceDifference = oldData.price - Number(formData.price);
 
         if(priceDifference < 0 && Math.abs(priceDifference)>balance){
-          enqueueSnackbar("Price should be less than the wallet balance", {variant: "warning"});
-          setIsOpenModal(false)
-          return {...expense1}
+          enqueueSnackbar("Price should be less than the wallet balance", {variant: "warning"});          
+          return;
         }
-        setBalance(prev => prev+priceDifference)
-          return { ...formData, id: editExpenseId}        
-       }
-       else{
-          return expense1;
-       }
-    })
-      setExpenseList(editedData);
-      setIsOpenModal(false);
+
+        setBalance(prev => prev+priceDifference);
+        const updatedExpenses = expenseList.map((expense)=>expense.id===editExpenseId?{...expense, ...formData}: expense);
+        setExpenseList(updatedExpenses);
+        setIsOpenModal(false);
   }
 
 
   useEffect(()=>{
-    if(editExpenseId){
+    if(editExpenseId!= null){
       const transaction = expenseList.find(transaction1 => transaction1.id === editExpenseId);
+      if(transaction){
       setFormData({
         title: transaction.title,
         category: transaction.category,
         price: transaction.price,
         date: transaction.date
       })
-    }
-  }, editExpenseId);
+    } } }, [editExpenseId, expenseList]);
 
   return (
     <div className={styles.modal_wrapper}>
@@ -133,9 +126,8 @@ export default function Addexpense({setIsOpenModal, setBalance, balance, setExpe
               btncolor="cancel_btn"
               handleClick={handleCancel}
               >Cancel
-              </Button>
+            </Button>
       </form>
     </div>
   )
-
 }
