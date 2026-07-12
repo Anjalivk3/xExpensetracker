@@ -79,11 +79,11 @@ export default function Addexpense({setIsOpenModal, setBalance, balance, setExpe
 
   return (
     <div className={styles.modal_wrapper}>
-    {expenseList.length > 0 &&
+    {/* {expenseList.length > 0 &&
   expenseList.map(expense => (
     <p key={expense.id}>{expense.id} and {expense.title}</p>
   ))
-}
+} */}
       <h2>{editExpenseId? 'Edit Expense': 'Add Expenses'}</h2>
       <form onSubmit={editExpenseId ? handleEditExpense : handleAddExpense} className={styles.myform}>
 
