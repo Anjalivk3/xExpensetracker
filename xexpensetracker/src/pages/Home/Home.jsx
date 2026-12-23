@@ -71,8 +71,8 @@ export default function Home(){
         food: foodCount,        
         travel: travelCount,
       });
-      console.log("expense list home" + expenseList.map((item)=> item.category));
-      console.log("food count " + foodCount + " entrtnment count " + entertainmentCount + " travelCount " + travelCount);
+      //console.log("expense list home" + expenseList.map((item)=> item.category));
+      //console.log("food count " + foodCount + " entrtnment count " + entertainmentCount + " travelCount " + travelCount);
 
     }, [expenseList, isMounted]);
 
@@ -82,7 +82,7 @@ export default function Home(){
       }      
     }, [balance, isMounted]);
 
-    return (<>
+    return (<> 
       <div className={styles.container}>
         <h1>Expense Tracker</h1>
 
